@@ -9,12 +9,31 @@
   display: none;
 }
 
+@page {
+  /* Official/report documents (LombokClarion feedback CS-D03): predictable
+     A4 output instead of browser-default paper. A project that needs letter
+     or custom margins adds a later @page rule of its own. */
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+/* Break utilities — inert on screen, active on paper:
+   .print-avoid-break   keep a card / table / figure on one page
+   .print-break-before  start the element on a fresh page */
+.print-avoid-break {
+  break-inside: avoid;
+}
+.print-break-before {
+  break-before: page;
+}
+
 @media print {
   /* Force a light, high-contrast palette regardless of the active style/theme.
      html[data-style]/html[data-theme] (0,1,1) outrank the [data-style] blocks. */
   :root,
   html[data-style],
   html[data-theme] {
+    color-scheme: light;
     --lc-bg: #fff;
     --lc-surface: #fff;
     --lc-surface-2: #fff;
@@ -33,10 +52,13 @@
     --lc-danger: #b42318;
     --lc-warning: #8a6100;
     --lc-info: #0b5cad;
-    --lc-success-soft: #fff;
-    --lc-danger-soft: #fff;
-    --lc-warning-soft: #fff;
-    --lc-info-soft: #fff;
+    /* Near-white tints instead of pure white: with print-color-adjust below
+       they survive printing and stay barely-distinguishable-but-cheap in ink;
+       the -text colors above carry the status on B/W printers. */
+    --lc-success-soft: #eef4ee;
+    --lc-danger-soft: #f7ecec;
+    --lc-warning-soft: #f7f2df;
+    --lc-info-soft: #ecf1f5;
     --lc-success-text: #0f5c2c;
     --lc-danger-text: #8a1c14;
     --lc-warning-text: #6b4b00;
@@ -60,6 +82,12 @@
   *::after {
     box-shadow: none !important;
     text-shadow: none !important;
+    /* Browsers drop element backgrounds when printing unless told not to —
+       which made every *-soft status background identical (blank). Exact
+       colors keep the tints; on B/W printers they dither to slightly
+       different grays instead of vanishing (CS-D03). */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   /* Let content flow: no sticky/fixed chrome on paper */

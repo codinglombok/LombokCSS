@@ -39,6 +39,10 @@
   <a data-page="utilities.html">Utilities</a>
   <a data-page="accessibility.html">Accessibility</a>
 </nav>
+<div class="docs-navtitle">Examples</div>
+<nav class="docs-nav">
+  <a data-page="showcase.html">Showcase &amp; Recipes</a>
+</nav>
 
   </aside>
   <div class="docs-main">
@@ -331,6 +335,52 @@
       &lt;tr&gt;&lt;td&gt;Citra&lt;/td&gt;&lt;td&gt;Free&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
     &lt;/tbody&gt;
   &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+
+
+<h3>Density</h3>
+<p>Wide recap tables (12–20 columns) fit more rows per page with <code>data-density="compact"</code> — set it on <code>&lt;html&gt;</code>, on the table, or on any wrapper (a pure token remap, per the preset contract). <code>.table-compact</code> is the class alias; fine-tune further with <code>--lc-table-cell-pad-block</code> / <code>--lc-table-cell-pad-inline</code>.</p>
+<div class="example">
+<div style="display:flex;gap:24px;flex-wrap:wrap;inline-size:100%">
+  <div class="table-wrap" style="flex:1;min-inline-size:260px">
+    <table class="table">
+      <thead><tr><th>Default</th><th>Stock</th></tr></thead>
+      <tbody>
+        <tr><td>Rolled oats</td><td>120</td></tr>
+        <tr><td>Palm sugar</td><td>80</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap" data-density="compact" style="flex:1;min-inline-size:260px">
+    <table class="table">
+      <thead><tr><th>Compact</th><th>Stock</th></tr></thead>
+      <tbody>
+        <tr><td>Rolled oats</td><td>120</td></tr>
+        <tr><td>Palm sugar</td><td>80</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<pre><code>&lt;div style=&quot;display:flex;gap:24px;flex-wrap:wrap;inline-size:100%&quot;&gt;
+  &lt;div class=&quot;table-wrap&quot; style=&quot;flex:1;min-inline-size:260px&quot;&gt;
+    &lt;table class=&quot;table&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Default&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Rolled oats&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Palm sugar&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;table-wrap&quot; data-density=&quot;compact&quot; style=&quot;flex:1;min-inline-size:260px&quot;&gt;
+    &lt;table class=&quot;table&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Compact&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Rolled oats&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Palm sugar&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
 
