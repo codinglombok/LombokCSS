@@ -271,6 +271,9 @@ theming = """
 --lc-radius-sm, --lc-radius, --lc-radius-lg, --lc-radius-full
 --lc-shadow-sm, --lc-shadow, --lc-shadow-lg, --lc-shadow-hard
 --lc-blur                                  /* glass backdrop-filter */
+--lc-quote-open, --lc-quote-close          /* per-locale quote glyphs (&lt;q&gt;) */
+--lc-leading-lang                          /* leading for long-running locales */
+--lc-table-cell-pad-block, --lc-table-cell-pad-inline    /* table density */
 --lc-space-1 … --lc-space-12, --lc-text-xs … --lc-text-4xl</code></pre>
 
 <h2>The five styles</h2>
@@ -293,6 +296,28 @@ theming = """
 <pre><code>&lt;html data-theme="dark"&gt;    &lt;!-- force dark --&gt;
 &lt;html data-theme="light"&gt;   &lt;!-- force light --&gt;
 &lt;html&gt;                       &lt;!-- follow the OS setting --&gt;</code></pre>
+<p>Two things worth knowing:</p>
+<ul>
+  <li><strong>Native controls follow the theme.</strong> LombokCSS declares <code>color-scheme</code> alongside the tokens, so scrollbars, form controls and the default canvas match light or dark in every mode — including when the OS setting changes under you.</li>
+  <li><strong>Intrinsically dark styles stay dark.</strong> <code>resonant-stark</code> and <code>glassmorphism</code> are dark by design; for them <code>data-theme</code> does not flip the palette, and the OS dark setting repaints nothing (auto dark and forced dark are identical). The two light styles each ship a dedicated dark palette that is the same whether dark comes from the OS or from <code>data-theme="dark"</code>.</li>
+</ul>
+
+<h2>Multilingual typography</h2>
+<p>BCP-47 hooks style content per document language with zero JavaScript — no ad-hoc app overrides. Quote glyphs are tokens (<code>--lc-quote-open</code> / <code>--lc-quote-close</code>) that <code>&lt;q&gt;</code> reads, so a preset or app page can re-map them per language; nesting falls back to curly single quotes. Indonesian (<code>:lang(id)</code>) ships tuned: hyphenation is disabled (browsers carry no <code>id</code> dictionary, so <code>hyphens: auto</code> would at best no-op and at worst break words wrongly) and leading is raised to <code>--lc-leading-lang</code>, because Indonesian text runs longer than English at equal content. Add other locales the same way:</p>
+<pre><code>/* already in LombokCSS */
+:lang(id) { hyphens: none; line-height: var(--lc-leading-lang); }
+
+/* your app, same pattern */
+:lang(ja) { line-height: 1.8; }</code></pre>
+
+<h2>Preset registry &amp; community themes</h2>
+<p>The contract is deliberately tiny: <strong>a preset is a token block, nothing else</strong> — components never change structure, so a third-party theme is exactly as safe as a built-in one. The five built-in styles live in <code>src/themes.css</code>; community themes are welcome either way:</p>
+<ul>
+  <li>Author it as a single <code>[data-style="your-name"] { … }</code> token block, loaded after <code>lombok.min.css</code>.</li>
+  <li>Keep the discipline: dark-capable themes must also override the status <code>*-soft</code> / <code>*-text</code> tokens for dark, and pair light/dark deliberately.</li>
+  <li>Open a pull request adding it to the community list below, or ship it in your own repo and link it — a theme that follows the contract is drop-in for anyone.</li>
+</ul>
+<p>A worked example of a third-party preset that follows this contract is <strong>quiet-editorial</strong> (print-magazine look, ~2&nbsp;kB token file) maintained by the <a href="https://github.com/codinglombok/LombokClarion">LombokClarion</a> project.</p>
 
 <h2>RTL</h2>
 <p>Set the document direction; all components use logical properties and mirror automatically.</p>
@@ -366,6 +391,10 @@ components = """
 <h2>Table (sortable)</h2>
 <p>Click a header to sort.</p>
 """ + ex('<div class="table-wrap" style="inline-size:100%">\n  <table class="table table-hover">\n    <thead><tr><th aria-sort="none">Name</th><th aria-sort="none">Plan</th><th aria-sort="none">MRR</th></tr></thead>\n    <tbody>\n      <tr><td>Nadia</td><td>Pro</td><td>49</td></tr>\n      <tr><td>Bayu</td><td>Team</td><td>199</td></tr>\n      <tr><td>Citra</td><td>Free</td><td>0</td></tr>\n    </tbody>\n  </table>\n</div>') + """
+
+<h3>Density</h3>
+<p>Wide recap tables (12–20 columns) fit more rows per page with <code>data-density="compact"</code> — set it on <code>&lt;html&gt;</code>, on the table, or on any wrapper (a pure token remap, per the preset contract). <code>.table-compact</code> is the class alias; fine-tune further with <code>--lc-table-cell-pad-block</code> / <code>--lc-table-cell-pad-inline</code>.</p>
+""" + ex('<div style="display:flex;gap:24px;flex-wrap:wrap;inline-size:100%">\n  <div class="table-wrap" style="flex:1;min-inline-size:260px">\n    <table class="table">\n      <thead><tr><th>Default</th><th>Stock</th></tr></thead>\n      <tbody>\n        <tr><td>Rolled oats</td><td>120</td></tr>\n        <tr><td>Palm sugar</td><td>80</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class="table-wrap" data-density="compact" style="flex:1;min-inline-size:260px">\n    <table class="table">\n      <thead><tr><th>Compact</th><th>Stock</th></tr></thead>\n      <tbody>\n        <tr><td>Rolled oats</td><td>120</td></tr>\n        <tr><td>Palm sugar</td><td>80</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>') + """
 
 <h2>Sidebar</h2>
 """ + ex('<nav class="sidebar" style="border-radius:10px">\n  <div class="sidebar-title">Workspace</div>\n  <a class="sidebar-link is-active" href="#">Dashboard</a>\n  <a class="sidebar-link" href="#">Projects</a>\n  <a class="sidebar-link" href="#">Team</a>\n</nav>') + """
@@ -641,12 +670,14 @@ accessibility = """
 
 utilities += """
 <h2>Printing</h2>
-<p>A built-in print stylesheet makes any page print (or export to PDF) cleanly: components switch to a high-contrast, ink-friendly palette — white background, black text, no shadows, blur or gradients — regardless of the active <code>data-style</code> or dark mode, and purely interactive chrome (dropdown menus, toasts, spinners, drawers) is hidden. Two helpers give you control:</p>
+<p>A built-in print stylesheet makes any page print (or export to PDF) cleanly: components switch to a high-contrast, ink-friendly palette — white background, black text, no shadows, blur or gradients — regardless of the active <code>data-style</code> or dark mode, and purely interactive chrome (dropdown menus, toasts, spinners, drawers) is hidden. Four helpers give you control:</p>
 <ul>
   <li><code>.no-print</code> — hide an element only when printing.</li>
   <li><code>.print-only</code> — show an element only when printing.</li>
+  <li><code>.print-avoid-break</code> — keep a card, table or figure on one page (also applied automatically to <code>.card</code>, <code>.alert</code>, tables and rows).</li>
+  <li><code>.print-break-before</code> — start the element on a fresh page.</li>
 </ul>
-<p>External link targets are appended in parentheses so URLs survive on paper. Try your browser&#39;s print preview on any page.</p>
+<p>Paper is set to A4 with document margins via <code>@page</code> (override with a later <code>@page</code> rule for letter or custom margins), and <code>print-color-adjust: exact</code> keeps the status tints from being silently dropped by the browser. External link targets are appended in parentheses so URLs survive on paper. Try your browser&#39;s print preview on any page.</p>
 """
 
 # ---------------------------------------------------------------- SHOWCASE

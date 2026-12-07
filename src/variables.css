@@ -7,6 +7,11 @@
    ========================================================================== */
 
 :root {
+  /* Follow the active theme so native scrollbars, form controls and the
+     default canvas match light/dark (LombokClarion feedback CS-D02). The
+     dark overlay below and [data-theme="dark"] flip this to dark. */
+  color-scheme: light;
+
   /* ---- Color primitives (raw palette) ---- */
   --lc-white: #ffffff;
   --lc-black: #0a0a0a;
@@ -68,6 +73,13 @@
   --lc-weight-bold: 700;
   --lc-tracking: 0; /* letter-spacing for body */
 
+  /* Locale typography (CS-D01): per-language quote glyphs, re-mappable by
+     presets, plus a leading value for locales whose text runs long (id, vi,
+     tr). Applied by :lang() hooks in core.css — zero JS, zero overrides. */
+  --lc-quote-open: "“";
+  --lc-quote-close: "”";
+  --lc-leading-lang: 1.65;
+
   /* ---- Spacing scale (used by utilities + components) ---- */
   --lc-space-0: 0;
   --lc-space-1: 0.25rem;
@@ -88,6 +100,12 @@
 
   /* ---- Borders ---- */
   --lc-border-width: 1px;
+
+  /* Table cell rhythm (CS-D06): components read these, so density is a pure
+     token remap — flipped by [data-density="compact"] / .table-compact in
+     components.css, never by padding overrides. */
+  --lc-table-cell-pad-block: var(--lc-space-3);
+  --lc-table-cell-pad-inline: var(--lc-space-4);
 
   /* ---- Shadows ---- */
   --lc-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
@@ -116,11 +134,22 @@
 }
 
 /* ==========================================================================
-   DARK MODE (color-token overlay) — applies to default + corporate + glass.
-   Themes that are intrinsically dark (resonant-stark) set their own values.
+   DARK MODE (color-token overlay) — applies to default + corporate + the two
+   light presets. Intrinsically dark presets (resonant-stark, glassmorphism)
+   set their own values.
    ========================================================================== */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  /* Intrinsically dark presets are excluded on purpose: under an OS set to
+     dark this overlay used to clobber their tuned palettes — glassmorphism's
+     translucent surfaces became opaque #171a21 (blur had nothing to show
+     through) and resonant-stark's #08090c turned generic #0f1115. Both are
+     dark regardless of the OS; their [data-theme="dark"] is a no-op.
+     The exclusions live in :where() so they add NO specificity: the guard
+     stays (0,2,0) — same as the original — and each preset's own dark pair
+     in themes.css (also (0,2,0), later source order) still outranks this
+     overlay for the tokens it re-maps. */
+  :root:not([data-theme="light"]):where(:not([data-style="resonant-stark"], [data-style="glassmorphism"])) {
+    color-scheme: dark;
     --lc-bg: #0f1115;
     --lc-surface: #171a21;
     --lc-surface-2: #1f242d;
@@ -145,6 +174,7 @@
   }
 }
 [data-theme="dark"] {
+  color-scheme: dark;
   --lc-bg: #0f1115;
   --lc-surface: #171a21;
   --lc-surface-2: #1f242d;

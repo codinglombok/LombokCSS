@@ -539,7 +539,7 @@ input:user-valid {
 }
 .table th,
 .table td {
-  padding: var(--lc-space-3) var(--lc-space-4);
+  padding: var(--lc-table-cell-pad-block) var(--lc-table-cell-pad-inline);
   text-align: start;
   border-block-end: var(--lc-border-width) solid var(--lc-border);
 }
@@ -582,6 +582,16 @@ input:user-valid {
 .table-wrap {
   overflow-x: auto;
   border-radius: var(--lc-radius);
+}
+
+/* Density (CS-D06): wide recap tables (12–20 columns) need a tighter rhythm
+   to fit A4. Pure token remap — no structural selector, per the preset
+   contract. [data-density="compact"] works on <html>, on the <table>, or on
+   any wrapper; .table-compact is the class alias. */
+.table-compact,
+[data-density="compact"] {
+  --lc-table-cell-pad-block: 0.35rem;
+  --lc-table-cell-pad-inline: 0.55rem;
 }
 
 /* ---------- AVATAR ---------- */

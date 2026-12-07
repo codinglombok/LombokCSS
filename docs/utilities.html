@@ -39,6 +39,10 @@
   <a data-page="utilities.html" class="is-active">Utilities</a>
   <a data-page="accessibility.html">Accessibility</a>
 </nav>
+<div class="docs-navtitle">Examples</div>
+<nav class="docs-nav">
+  <a data-page="showcase.html">Showcase &amp; Recipes</a>
+</nav>
 
   </aside>
   <div class="docs-main">
@@ -169,12 +173,14 @@
 &lt;/div&gt;</code></pre>
 
 <h2>Printing</h2>
-<p>A built-in print stylesheet makes any page print (or export to PDF) cleanly: components switch to a high-contrast, ink-friendly palette — white background, black text, no shadows, blur or gradients — regardless of the active <code>data-style</code> or dark mode, and purely interactive chrome (dropdown menus, toasts, spinners, drawers) is hidden. Two helpers give you control:</p>
+<p>A built-in print stylesheet makes any page print (or export to PDF) cleanly: components switch to a high-contrast, ink-friendly palette — white background, black text, no shadows, blur or gradients — regardless of the active <code>data-style</code> or dark mode, and purely interactive chrome (dropdown menus, toasts, spinners, drawers) is hidden. Four helpers give you control:</p>
 <ul>
   <li><code>.no-print</code> — hide an element only when printing.</li>
   <li><code>.print-only</code> — show an element only when printing.</li>
+  <li><code>.print-avoid-break</code> — keep a card, table or figure on one page (also applied automatically to <code>.card</code>, <code>.alert</code>, tables and rows).</li>
+  <li><code>.print-break-before</code> — start the element on a fresh page.</li>
 </ul>
-<p>External link targets are appended in parentheses so URLs survive on paper. Try your browser&#39;s print preview on any page.</p>
+<p>Paper is set to A4 with document margins via <code>@page</code> (override with a later <code>@page</code> rule for letter or custom margins), and <code>print-color-adjust: exact</code> keeps the status tints from being silently dropped by the browser. External link targets are appended in parentheses so URLs survive on paper. Try your browser&#39;s print preview on any page.</p>
 
     </main>
   </div>

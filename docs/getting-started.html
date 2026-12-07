@@ -39,6 +39,10 @@
   <a data-page="utilities.html">Utilities</a>
   <a data-page="accessibility.html">Accessibility</a>
 </nav>
+<div class="docs-navtitle">Examples</div>
+<nav class="docs-nav">
+  <a data-page="showcase.html">Showcase &amp; Recipes</a>
+</nav>
 
   </aside>
   <div class="docs-main">
@@ -74,9 +78,9 @@ pnpm add lombokcss</code></pre>
 import "lombokcss/dist/lombok.js"; // optional</code></pre>
 
 <h3>CDN (jsDelivr / unpkg)</h3>
-<pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lombokcss@0.1.2/dist/lombok.min.css"&gt;
-&lt;script defer src="https://cdn.jsdelivr.net/npm/lombokcss@0.1.2/dist/lombok.js"&gt;&lt;/script&gt;
-&lt;!-- or unpkg: https://unpkg.com/lombokcss@0.1.2/dist/lombok.min.css --&gt;</code></pre>
+<pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lombokcss@0.1.14/dist/lombok.min.css"&gt;
+&lt;script defer src="https://cdn.jsdelivr.net/npm/lombokcss@0.1.14/dist/lombok.js"&gt;&lt;/script&gt;
+&lt;!-- or unpkg: https://unpkg.com/lombokcss@0.1.14/dist/lombok.min.css --&gt;</code></pre>
 
 <h3>Composer (PHP / Packagist)</h3>
 <pre><code>composer require codinglombok/lombokcss
@@ -126,6 +130,21 @@ createApp(App).mount("#app");
 
 <blockquote><strong>Bower</strong> is included for legacy setups
 (<code>bower install lombokcss</code>) but Bower is deprecated — prefer npm/Yarn/pnpm.</blockquote>
+
+<h3>GitHub Packages</h3>
+<p>LombokCSS is also available on all 5 GitHub Packages registries:</p>
+<pre><code># npm (GitHub Packages Registry)
+npm install @codinglombok/lombokcss --registry=https://npm.pkg.github.com
+
+# Container (Docker)
+docker pull ghcr.io/codinglombok/lombokcss:latest
+
+# NuGet
+dotnet add package codinglombok.LombokCSS --source https://nuget.pkg.github.com/codinglombok/index.json
+
+# Maven (pom.xml)
+&lt;groupId&gt;com.github.codinglombok&lt;/groupId&gt;
+&lt;artifactId&gt;lombokcss&lt;/artifactId&gt;</code></pre>
 
 <h2>File structure</h2>
 <pre><code>src/

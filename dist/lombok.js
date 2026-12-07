@@ -62,7 +62,13 @@
     var op = e.target.closest("[data-modal-open]");
     if (op) {
       var m = d.getElementById(op.getAttribute("data-modal-open"));
-      if (m && m.showModal) m.showModal();
+      if (m && m.showModal) {
+        /* Remember the trigger so focus can return to it on close (a11y:
+           native dialog.close() leaves keyboard users wherever the dialog
+           put focus, not back on the button they came from). */
+        m._lcOpener = op;
+        m.showModal();
+      }
     }
     var cl = e.target.closest("[data-modal-close]");
     if (cl) {
@@ -74,6 +80,10 @@
   d.querySelectorAll("dialog.modal").forEach(function (dlg) {
     dlg.addEventListener("click", function (e) {
       if (e.target === dlg) dlg.close();
+    });
+    dlg.addEventListener("close", function () {
+      var opener = dlg._lcOpener;
+      if (opener && typeof opener.focus === "function") opener.focus();
     });
   });
 
@@ -134,6 +144,8 @@
 
   /* Toast API: Lombok.toast("msg", {variant:"success", timeout:3000}) */
   window.Lombok = window.Lombok || {};
+  /* Keep in sync with package.json (same convention as build_docs.py). */
+  window.Lombok.version = "0.1.14";
   window.Lombok.toast = function (msg, opts) {
     opts = opts || {};
     var region = d.querySelector(".toast-region");

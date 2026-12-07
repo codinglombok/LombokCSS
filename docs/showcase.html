@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-style="modern-corporate-flat" data-theme="light" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase & Recipes · LombokCSS — switch the look, not the HTML</title>
+<meta name="description" content="Switch the look, not the HTML. LombokCSS is a token-first component CSS framework: one markup, five design styles, dark mode and RTL, in ~9.7 KB.">
+<meta property="og:title" content="LombokCSS — switch the look, not the HTML">
+<meta property="og:description" content="One markup, five design styles, dark mode & RTL. A token-first component framework in ~9.7 KB.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/codinglombok/LombokCSS/main/docs/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LombokCSS — switch the look, not the HTML">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/codinglombok/LombokCSS/main/docs/assets/social-preview.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#3b82f6">
+<link rel="stylesheet" href="assets/lombok.min.css">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<div class="docs">
+  <aside class="docs-aside no-print">
+    <a class="docs-brand" data-page="index.html">LombokCSS</a>
+    <div class="docs-tagline" style="margin:-4px 0 14px;font-size:12px;line-height:1.35;color:var(--lc-text-muted)">Switch the look, not the HTML.</div>
+    
+<div class="docs-navtitle">Guide</div>
+<nav class="docs-nav">
+  <a data-page="index.html">Overview</a>
+  <a data-page="getting-started.html">Getting started</a>
+  <a data-page="migration.html">Migration from Bootstrap</a>
+  <a data-page="theming.html">Theming &amp; styles</a>
+</nav>
+<div class="docs-navtitle">Reference</div>
+<nav class="docs-nav">
+  <a data-page="components.html">Components</a>
+  <a data-page="forms.html">Forms</a>
+  <a data-page="utilities.html">Utilities</a>
+  <a data-page="accessibility.html">Accessibility</a>
+</nav>
+<div class="docs-navtitle">Examples</div>
+<nav class="docs-nav">
+  <a data-page="showcase.html" class="is-active">Showcase &amp; Recipes</a>
+</nav>
+
+  </aside>
+  <div class="docs-main">
+    <header class="docs-top no-print">
+      <button class="btn btn-ghost btn-sm docs-burger" aria-label="Menu">☰</button>
+      <div class="seg" role="radiogroup" aria-label="Design style">
+        <button data-style-set="modern-corporate-flat">Corporate</button>
+        <button data-style-set="resonant-stark">Stark</button>
+        <button data-style-set="neo-brutalism">Brutalism</button>
+        <button data-style-set="semantic-minimalist">Minimal</button>
+        <button data-style-set="glassmorphism">Glass</button>
+      </div>
+      <div class="docs-toggles">
+        <label class="switch"><span class="text-sm">Dark</span><input type="checkbox" id="dk"><span class="track"></span></label>
+        <label class="switch"><span class="text-sm">RTL</span><input type="checkbox" id="rt"><span class="track"></span></label>
+      </div>
+    </header>
+    <main class="docs-content">
+
+<h1>Showcase &amp; Recipes</h1>
+<p class="lead">Real-world component compositions and layout patterns. Each example renders live — switch the style, dark mode and RTL with the controls above. Copy the code below each result to use in your project.</p>
+
+<h2>Login card</h2>
+<p>A centered card with a form, validation, and a branded button. Works in any of the five styles without changing a single class.</p>
+<div class="example">
+<div class="flex justify-center p-6">
+  <div class="card" style="max-width:380px;width:100%">
+    <div class="card-body">
+      <h3 class="card-title text-center">Sign in</h3>
+      <div class="field">
+        <label class="label" for="login-email">Email</label>
+        <input class="input" id="login-email" type="email" placeholder="you@company.com" required>
+      </div>
+      <div class="field">
+        <label class="label" for="login-pass">Password</label>
+        <input class="input" id="login-pass" type="password" required>
+      </div>
+      <label class="switch"><span>Remember me</span><input type="checkbox"><span class="track"></span></label>
+      <button class="btn btn-primary w-full mt-4">Sign in</button>
+      <p class="text-center text-sm mt-3" style="color:var(--lc-text-muted)">Don\'t have an account? <a href="#">Sign up</a></p>
+    </div>
+  </div>
+</div>
+</div>
+<pre><code>&lt;div class=&quot;card&quot; style=&quot;max-width:380px&quot;&gt;
+  &lt;div class=&quot;card-body&quot;&gt;
+    &lt;h3 class=&quot;card-title text-center&quot;&gt;Sign in&lt;/h3&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label class=&quot;label&quot; for=&quot;email&quot;&gt;Email&lt;/label&gt;
+      &lt;input class=&quot;input&quot; id=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;you@company.com&quot; required&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label class=&quot;label&quot; for=&quot;pass&quot;&gt;Password&lt;/label&gt;
+      &lt;input class=&quot;input&quot; id=&quot;pass&quot; type=&quot;password&quot; required&gt;
+    &lt;/div&gt;
+    &lt;label class=&quot;switch&quot;&gt;&lt;span&gt;Remember me&lt;/span&gt;&lt;input type=&quot;checkbox&quot;&gt;&lt;span class=&quot;track&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+    &lt;button class=&quot;btn btn-primary w-full mt-4&quot;&gt;Sign in&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+
+<h2>Dashboard header with stats</h2>
+<p>A row of stat cards — great for an admin dashboard top section.</p>
+<div class="example">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+  <div class="stat"><div class="stat-title">Revenue</div><div class="stat-value">$12,480</div><div class="stat-desc text-success">+12% from last month</div></div>
+  <div class="stat"><div class="stat-title">Users</div><div class="stat-value">2,340</div><div class="stat-desc text-success">+8%</div></div>
+  <div class="stat"><div class="stat-title">Orders</div><div class="stat-value">573</div><div class="stat-desc text-danger">-3%</div></div>
+  <div class="stat"><div class="stat-title">Conversion</div><div class="stat-value">3.2%</div><div class="stat-desc text-muted">no change</div></div>
+</div>
+</div>
+<pre><code>&lt;div class=&quot;grid grid-cols-1 md:grid-cols-4 gap-4&quot;&gt;\n  &lt;div class=&quot;stat&quot;&gt;\n    &lt;div class=&quot;stat-title&quot;&gt;Revenue&lt;/div&gt;\n    &lt;div class=&quot;stat-value&quot;&gt;$12,480&lt;/div&gt;\n    &lt;div class=&quot;stat-desc text-success&quot;&gt;+12% from last month&lt;/div&gt;\n  &lt;/div&gt;\n  &lt;!-- repeat for other stats --&gt;\n&lt;/div&gt;</code></pre>
+
+
+<h2>Pricing cards</h2>
+<p>Side-by-side cards with different emphasis using button variants.</p>
+<div class="example">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="card"><div class="card-body text-center">
+    <span class="badge badge-secondary">Starter</span>
+    <div style="font-size:var(--lc-text-3xl);font-weight:700;margin:12px 0">$9<small style="font-size:var(--lc-text-sm);font-weight:400">/mo</small></div>
+    <p class="text-muted text-sm">For individuals</p>
+    <button class="btn btn-outline w-full mt-4">Get started</button>
+  </div></div>
+  <div class="card" style="border-color:var(--lc-accent);box-shadow:var(--lc-shadow-lg)"><div class="card-body text-center">
+    <span class="badge badge-primary">Pro</span>
+    <div style="font-size:var(--lc-text-3xl);font-weight:700;margin:12px 0">$29<small style="font-size:var(--lc-text-sm);font-weight:400">/mo</small></div>
+    <p class="text-muted text-sm">For growing teams</p>
+    <button class="btn btn-primary w-full mt-4">Start free trial</button>
+  </div></div>
+  <div class="card"><div class="card-body text-center">
+    <span class="badge badge-secondary">Enterprise</span>
+    <div style="font-size:var(--lc-text-3xl);font-weight:700;margin:12px 0">Custom</div>
+    <p class="text-muted text-sm">Tailored solutions</p>
+    <button class="btn btn-outline w-full mt-4">Contact sales</button>
+  </div></div>
+</div>
+</div>
+<pre><code>&lt;div class=&quot;grid grid-cols-1 md:grid-cols-3 gap-4&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;card-body text-center&quot;&gt;
+    &lt;span class=&quot;badge badge-secondary&quot;&gt;Starter&lt;/span&gt;
+    &lt;div style=&quot;font-size:var(--lc-text-3xl);font-weight:700;margin:12px 0&quot;&gt;$9&lt;small style=&quot;font-size:var(--lc-text-sm);font-weight:400&quot;&gt;/mo&lt;/small&gt;&lt;/div&gt;
+    &lt;p class=&quot;text-muted text-sm&quot;&gt;For individuals&lt;/p&gt;
+    &lt;button class=&quot;btn btn-outline w-full mt-4&quot;&gt;Get started&lt;/button&gt;
+  &lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;border-color:var(--lc-accent);box-shadow:var(--lc-shadow-lg)&quot;&gt;&lt;div class=&quot;card-body text-center&quot;&gt;
+    &lt;span class=&quot;badge badge-primary&quot;&gt;Pro&lt;/span&gt;
+    &lt;div style=&quot;font-size:var(--lc-text-3xl);font-weight:700;margin:12px 0&quot;&gt;$29&lt;small style=&quot;font-size:var(--lc-text-sm);font-weight:400&quot;&gt;/mo&lt;/small&gt;&lt;/div&gt;
+    &lt;p class=&quot;text-muted text-sm&quot;&gt;For growing teams&lt;/p&gt;
+    &lt;button class=&quot;btn btn-primary w-full mt-4&quot;&gt;Start free trial&lt;/button&gt;
+  &lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;card-body text-center&quot;&gt;
+    &lt;span class=&quot;badge badge-secondary&quot;&gt;Enterprise&lt;/span&gt;
+    &lt;div style=&quot;font-size:var(--lc-text-3xl);font-weight:700;margin:12px 0&quot;&gt;Custom&lt;/div&gt;
+    &lt;p class=&quot;text-muted text-sm&quot;&gt;Tailored solutions&lt;/p&gt;
+    &lt;button class=&quot;btn btn-outline w-full mt-4&quot;&gt;Contact sales&lt;/button&gt;
+  &lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+
+<h2>Alert variants</h2>
+<p>All four status colors, each with a title and body.</p>
+<div class="example">
+<div class="flex flex-col gap-3">
+  <div class="alert alert-success"><div><div class="alert-title">Success</div>Your changes have been saved.</div></div>
+  <div class="alert alert-warning"><div><div class="alert-title">Warning</div>Your trial expires in 3 days.</div></div>
+  <div class="alert alert-danger"><div><div class="alert-title">Error</div>Could not connect to the server.</div></div>
+  <div class="alert alert-info"><div><div class="alert-title">Info</div>A new version is available.</div></div>
+</div>
+</div>
+<pre><code>&lt;div class=&quot;flex flex-col gap-3&quot;&gt;
+  &lt;div class=&quot;alert alert-success&quot;&gt;&lt;div&gt;&lt;div class=&quot;alert-title&quot;&gt;Success&lt;/div&gt;Your changes have been saved.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;alert alert-warning&quot;&gt;&lt;div&gt;&lt;div class=&quot;alert-title&quot;&gt;Warning&lt;/div&gt;Your trial expires in 3 days.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;alert alert-danger&quot;&gt;&lt;div&gt;&lt;div class=&quot;alert-title&quot;&gt;Error&lt;/div&gt;Could not connect to the server.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;alert alert-info&quot;&gt;&lt;div&gt;&lt;div class=&quot;alert-title&quot;&gt;Info&lt;/div&gt;A new version is available.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+
+<h2>Modal with form</h2>
+<p>A dialog with a form inside. Uses native <code>&lt;dialog&gt;</code> + LombokCSS JS helpers.</p>
+<div class="example">
+<button class="btn btn-primary" data-modal-open="showcase-modal">Open modal</button>
+<dialog class="modal" id="showcase-modal">
+  <div class="modal-card">
+    <div class="modal-header">Create project <button class="btn btn-ghost btn-icon btn-sm" data-modal-close>&#10005;</button></div>
+    <div class="modal-body">
+      <div class="field"><label class="label">Project name</label><input class="input" placeholder="My project"></div>
+      <div class="field"><label class="label">Description</label><textarea class="input" rows="2" placeholder="Optional"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      <button class="btn btn-primary" data-modal-close>Create</button>
+    </div>
+  </div>
+</dialog>
+</div>
+<pre><code>&lt;button class=&quot;btn btn-primary&quot; data-modal-open=&quot;showcase-modal&quot;&gt;Open modal&lt;/button&gt;
+&lt;dialog class=&quot;modal&quot; id=&quot;showcase-modal&quot;&gt;
+  &lt;div class=&quot;modal-card&quot;&gt;
+    &lt;div class=&quot;modal-header&quot;&gt;Create project &lt;button class=&quot;btn btn-ghost btn-icon btn-sm&quot; data-modal-close&gt;&amp;#10005;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;modal-body&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;label&quot;&gt;Project name&lt;/label&gt;&lt;input class=&quot;input&quot; placeholder=&quot;My project&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;label&quot;&gt;Description&lt;/label&gt;&lt;textarea class=&quot;input&quot; rows=&quot;2&quot; placeholder=&quot;Optional&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;modal-footer&quot;&gt;
+      &lt;button class=&quot;btn btn-ghost&quot; data-modal-close&gt;Cancel&lt;/button&gt;
+      &lt;button class=&quot;btn btn-primary&quot; data-modal-close&gt;Create&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+
+
+<h2>Sortable data table</h2>
+<p>Click any header to sort. Uses <code>aria-sort</code> — LombokCSS JS handles the rest.</p>
+<div class="example">
+<div class="table-wrap">
+  <table class="table table-hover">
+    <thead><tr><th aria-sort="none">Name</th><th aria-sort="none">Role</th><th aria-sort="none">MRR</th></tr></thead>
+    <tbody>
+      <tr><td>Adi Pratama</td><td>Designer</td><td>120</td></tr>
+      <tr><td>Budi Santoso</td><td>Developer</td><td>340</td></tr>
+      <tr><td>Citra Dewi</td><td>Manager</td><td>250</td></tr>
+      <tr><td>Dian Maharani</td><td>Engineer</td><td>180</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<pre><code>&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table table-hover&quot;&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th aria-sort=&quot;none&quot;&gt;Name&lt;/th&gt;&lt;th aria-sort=&quot;none&quot;&gt;Role&lt;/th&gt;&lt;th aria-sort=&quot;none&quot;&gt;MRR&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Adi Pratama&lt;/td&gt;&lt;td&gt;Designer&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Budi Santoso&lt;/td&gt;&lt;td&gt;Developer&lt;/td&gt;&lt;td&gt;340&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Citra Dewi&lt;/td&gt;&lt;td&gt;Manager&lt;/td&gt;&lt;td&gt;250&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Dian Maharani&lt;/td&gt;&lt;td&gt;Engineer&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+
+
+<h2>Tabs with content</h2>
+<p>Accessible tabs with <code>role="tablist"</code>.</p>
+<div class="example">
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="sc-p1">Overview</button>
+  <button role="tab" aria-selected="false" aria-controls="sc-p2">Features</button>
+  <button role="tab" aria-selected="false" aria-controls="sc-p3">Pricing</button>
+</div>
+<div class="tab-panel" id="sc-p1" role="tabpanel"><p class="p-4">Welcome to the overview. LombokCSS makes theming effortless.</p></div>
+<div class="tab-panel" id="sc-p2" role="tabpanel" hidden><p class="p-4">Five design styles, dark mode, RTL, and only ~9.7 KB gzipped.</p></div>
+<div class="tab-panel" id="sc-p3" role="tabpanel" hidden><p class="p-4">Free and open-source under the MIT license.</p></div>
+</div>
+<pre><code>&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;sc-p1&quot;&gt;Overview&lt;/button&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;sc-p2&quot;&gt;Features&lt;/button&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;sc-p3&quot;&gt;Pricing&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;tab-panel&quot; id=&quot;sc-p1&quot; role=&quot;tabpanel&quot;&gt;&lt;p class=&quot;p-4&quot;&gt;Welcome to the overview. LombokCSS makes theming effortless.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;tab-panel&quot; id=&quot;sc-p2&quot; role=&quot;tabpanel&quot; hidden&gt;&lt;p class=&quot;p-4&quot;&gt;Five design styles, dark mode, RTL, and only ~9.7 KB gzipped.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;tab-panel&quot; id=&quot;sc-p3&quot; role=&quot;tabpanel&quot; hidden&gt;&lt;p class=&quot;p-4&quot;&gt;Free and open-source under the MIT license.&lt;/p&gt;&lt;/div&gt;</code></pre>
+
+
+<h2>Timeline</h2>
+<p>A vertical timeline for events, changelogs or process steps.</p>
+<div class="example">
+<ul class="timeline">
+  <li><div class="timeline-time">v0.1.0</div><div class="timeline-title">Initial release</div><p>Token-first architecture with five design styles.</p></li>
+  <li><div class="timeline-time">v0.1.1</div><div class="timeline-title">Print stylesheet</div><p>Restored print layer, added .no-print and .print-only helpers.</p></li>
+  <li><div class="timeline-time">v0.1.3</div><div class="timeline-title">SSR guard + accessibility</div><p>Guard for server environments, aria-expanded on interactive components.</p></li>
+  <li><div class="timeline-time">v0.1.4</div><div class="timeline-title">Carousel fix</div><p>Tracked slide index with race condition fix.</p></li>
+</ul>
+</div>
+<pre><code>&lt;ul class=&quot;timeline&quot;&gt;
+  &lt;li&gt;&lt;div class=&quot;timeline-time&quot;&gt;v0.1.0&lt;/div&gt;&lt;div class=&quot;timeline-title&quot;&gt;Initial release&lt;/div&gt;&lt;p&gt;Token-first architecture with five design styles.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;div class=&quot;timeline-time&quot;&gt;v0.1.1&lt;/div&gt;&lt;div class=&quot;timeline-title&quot;&gt;Print stylesheet&lt;/div&gt;&lt;p&gt;Restored print layer, added .no-print and .print-only helpers.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;div class=&quot;timeline-time&quot;&gt;v0.1.3&lt;/div&gt;&lt;div class=&quot;timeline-title&quot;&gt;SSR guard + accessibility&lt;/div&gt;&lt;p&gt;Guard for server environments, aria-expanded on interactive components.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;div class=&quot;timeline-time&quot;&gt;v0.1.4&lt;/div&gt;&lt;div class=&quot;timeline-title&quot;&gt;Carousel fix&lt;/div&gt;&lt;p&gt;Tracked slide index with race condition fix.&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+
+<h2>Toast notifications</h2>
+<p>Fire toasts via the JS API <code>Lombok.toast(message, options)</code>.</p>
+<div class="example">
+<div class="flex gap-3 flex-wrap">
+  <button class="btn btn-soft" onclick="Lombok.toast(\'File saved\', {variant:\'success\'})" >Success toast</button>
+  <button class="btn btn-soft" onclick="Lombok.toast(\'Check your input\', {variant:\'warning\'})">Warning toast</button>
+  <button class="btn btn-soft" onclick="Lombok.toast(\'Something went wrong\', {variant:\'danger\'})">Danger toast</button>
+  <button class="btn btn-soft" onclick="Lombok.toast(\'New update available\', {variant:\'info\'})">Info toast</button>
+</div>
+</div>
+<pre><code>Lombok.toast(&quot;File saved&quot;, { variant: &quot;success&quot; });\nLombok.toast(&quot;Check your input&quot;, { variant: &quot;warning&quot; });\nLombok.toast(&quot;Something went wrong&quot;, { variant: &quot;danger&quot; });\nLombok.toast(&quot;New update available&quot;, { variant: &quot;info&quot; });</code></pre>
+
+
+<h2>Full page layout skeleton</h2>
+<p>Combining navbar, sidebar, cards and utilities to build a real page layout.</p>
+<div class="example">
+<div style="border:1px solid var(--lc-border);border-radius:var(--lc-radius);overflow:hidden">
+  <nav class="navbar"><div class="container flex items-center justify-between"><a class="navbar-brand" href="#">MyApp</a><div class="flex gap-2"><span class="badge badge-primary">3</span><div class="avatar avatar-sm" style="background:var(--lc-accent);color:var(--lc-accent-text);display:flex;align-items:center;justify-content:center">AD</div></div></div></nav>
+  <div class="flex">
+    <nav class="sidebar" style="min-width:180px">
+      <div class="sidebar-title">Navigation</div>
+      <a class="sidebar-link is-active" href="#">Dashboard</a>
+      <a class="sidebar-link" href="#">Projects</a>
+      <a class="sidebar-link" href="#">Settings</a>
+    </nav>
+    <div class="p-4 flex-1">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card"><div class="card-body"><h4 class="card-title">Active projects</h4><div class="progress" style="--progress:72%"><div class="progress-bar"></div></div><p class="text-sm text-muted mt-2">72% complete</p></div></div>
+        <div class="card"><div class="card-body"><h4 class="card-title">Team</h4><div class="avatar-group"><div class="avatar avatar-sm" style="background:var(--lc-accent)">A</div><div class="avatar avatar-sm" style="background:var(--lc-success)">B</div><div class="avatar avatar-sm" style="background:var(--lc-warning)">C</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<pre><code>&lt;nav class=&quot;navbar&quot;&gt;\n  &lt;div class=&quot;container flex items-center justify-between&quot;&gt;\n    &lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;MyApp&lt;/a&gt;\n  &lt;/div&gt;\n&lt;/nav&gt;\n&lt;div class=&quot;flex&quot;&gt;\n  &lt;nav class=&quot;sidebar&quot;&gt;\n    &lt;a class=&quot;sidebar-link is-active&quot; href=&quot;#&quot;&gt;Dashboard&lt;/a&gt;\n    &lt;a class=&quot;sidebar-link&quot; href=&quot;#&quot;&gt;Projects&lt;/a&gt;\n  &lt;/nav&gt;\n  &lt;main class=&quot;p-4 flex-1&quot;&gt;\n    &lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-4&quot;&gt;\n      &lt;div class=&quot;card&quot;&gt;...&lt;/div&gt;\n    &lt;/div&gt;\n  &lt;/main&gt;\n&lt;/div&gt;</code></pre>
+
+
+    </main>
+  </div>
+</div>
+<div class="toast-region" aria-live="polite"></div>
+<script src="assets/lombok.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>
