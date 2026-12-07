@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.14](https://github.com/codinglombok/LombokCSS/compare/lombokcss-v0.1.13...lombokcss-v0.1.14) (2026-12-05)
+
+
+### Features
+
+* **css:** `:lang()` locale typography hooks — `--lc-quote-open`/`--lc-quote-close` tokens, `q` quotes, and a `:lang(id)` block (hyphenation off, `--lc-leading-lang` leading); closes LombokClarion CS-D01
+* **css:** `color-scheme` now follows the active theme (`:root` light, dark overlay / `[data-theme="dark"]` / intrinsically dark presets dark), so native scrollbars and form controls match; closes CS-D02
+* **css:** table density — `--lc-table-cell-pad-block/inline` tokens with `[data-density="compact"]` and `.table-compact`; closes CS-D06
+* **print:** `@page` A4 with document margins, `print-color-adjust: exact`, near-white status tints, and `.print-avoid-break` / `.print-break-before` utilities; closes CS-D03
+* **build:** versioned header (`vX.Y.Z | date | commit | MIT`) prepended to `dist/lombok.css` and `dist/lombok.min.css`; closes CS-D05
+* **docs:** preset registry & third-party theme contract section (community presets home); closes CS-D04
+* **js:** `Lombok.version`, dialog focus returns to its opener on close (a11y)
+* **core:** classless mode polish — styled `fieldset`/`legend`, `figure`/`figcaption`, `mark`, `abbr[title]`
+
+### Bug Fixes
+
+* **themes:** the generic dark overlay (specificity 0,2,0) clobbered the tuned palettes of intrinsically dark presets under an OS set to dark — glassmorphism lost its translucent surfaces and resonant-stark its #08090c; both are now excluded from the overlay
+* **themes:** auto dark (OS preference) now shows the brand dark palette for semantic-minimalist and neo-brutalism instead of the neutral corporate one, matching forced dark exactly
+* **themes:** semantic-minimalist forced-dark soft badges used the generic blue `--lc-accent-soft-text`; now green-tinted
+
 ## [0.1.13](https://github.com/codinglombok/LombokCSS/compare/lombokcss-v0.1.12...lombokcss-v0.1.13) (2026-10-12)
 
 

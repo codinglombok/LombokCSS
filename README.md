@@ -342,8 +342,9 @@ responsive prefixes `sm: md: lg: xl:` (e.g. `md:grid-cols-3`).
 ### Classless mode
 
 Plain semantic HTML is styled with zero classes — headings, paragraphs, links,
-lists, `blockquote`, `table`, form inputs, `code`/`pre`/`kbd`. Good for prose
-and quick prototypes.
+lists, `blockquote`, `q`, `table`, form inputs (`fieldset`/`legend` too),
+`figure`/`figcaption`, `mark`, `abbr`, `code`/`pre`/`kbd`. Good for prose and
+quick prototypes.
 
 ---
 
@@ -367,8 +368,23 @@ dist/
 
 1. **Primitives & scale** — spacing, font sizes, raw palette.
 2. **Semantic tokens** — `--lc-surface`, `--lc-text`, `--lc-border`, `--lc-accent`, `--lc-radius`, `--lc-shadow`, `--lc-blur`, status colors. **Components only ever reference these.**
-3. **Style presets** (`[data-style="…"]`) re-map the semantic tokens.
+3. **Style presets** (`[data-style="…"]`) re-map the semantic tokens. A
+   third-party preset is exactly the same shape — see **Community presets**.
 4. **Dark overlay** (`[data-theme="dark"]` / `prefers-color-scheme`) re-maps color tokens; composes with presets via `[data-style][data-theme]` pairs.
+   `color-scheme` follows the active theme so native scrollbars and controls
+   match, and the intrinsically dark presets (`resonant-stark`,
+   `glassmorphism`) are excluded from the OS-dark overlay so their tuned
+   palettes never get clobbered.
+
+### Community presets
+
+The contract is tiny: **a preset is a token block, nothing else**. Author a
+single `[data-style="your-name"] { … }` file, load it after `lombok.min.css`,
+and it is drop-in for anyone. Dark-capable presets should also re-map the
+status `*-soft` / `*-text` tokens for dark (see the Theming docs). Send a PR
+to be listed, or host the theme in your own repo — the worked example is
+`quiet-editorial` (~2 kB, print-magazine look) maintained by the
+[LombokClarion](https://github.com/codinglombok/LombokClarion) project.
 
 ---
 
@@ -387,7 +403,8 @@ properties, native `<dialog>`/`<details>`. Components ship with visible
 | Interaction patterns  | WAI-ARIA Authoring Practices: tabs, dialog (modal), disclosure, sortable table               |
 | Layout & writing mode | CSS Logical Properties and Values (RTL via `dir`)                                            |
 | User preferences      | Media Queries Level 5: `prefers-color-scheme`, `prefers-reduced-motion`                      |
-| Language              | BCP 47 language tags — table sort collates by the nearest `lang` attribute (`Intl.Collator`) |
+| Language              | BCP 47 language tags — `:lang()` typography hooks (per-locale quotes via `--lc-quote-*`, `:lang(id)` leading & hyphenation) and table sort collating by the nearest `lang` attribute (`Intl.Collator`) |
+| Color adjustment      | CSS Color Adjust Module 1 — `color-scheme` follows the active theme; `print-color-adjust` keeps status tints in print |
 | HTML                  | WHATWG HTML Living Standard: native `<dialog>`, `<details>`, form validation states          |
 
 ## Testing
