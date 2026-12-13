@@ -397,15 +397,15 @@ properties, native `<dialog>`/`<details>`. Components ship with visible
 
 ## Standards implemented
 
-| Area                  | Standard                                                                                     |
-| --------------------- | -------------------------------------------------------------------------------------------- |
-| Accessibility         | WCAG 2.2 level AA colour contrast for built-in styles; WAI-ARIA 1.2 roles and states         |
-| Interaction patterns  | WAI-ARIA Authoring Practices: tabs, dialog (modal), disclosure, sortable table               |
-| Layout & writing mode | CSS Logical Properties and Values (RTL via `dir`)                                            |
-| User preferences      | Media Queries Level 5: `prefers-color-scheme`, `prefers-reduced-motion`                      |
+| Area                  | Standard                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Accessibility         | WCAG 2.2 level AA colour contrast for built-in styles; WAI-ARIA 1.2 roles and states                                                                                                                   |
+| Interaction patterns  | WAI-ARIA Authoring Practices: tabs, dialog (modal), disclosure, sortable table                                                                                                                         |
+| Layout & writing mode | CSS Logical Properties and Values (RTL via `dir`)                                                                                                                                                      |
+| User preferences      | Media Queries Level 5: `prefers-color-scheme`, `prefers-reduced-motion`                                                                                                                                |
 | Language              | BCP 47 language tags — `:lang()` typography hooks (per-locale quotes via `--lc-quote-*`, `:lang(id)` leading & hyphenation) and table sort collating by the nearest `lang` attribute (`Intl.Collator`) |
-| Color adjustment      | CSS Color Adjust Module 1 — `color-scheme` follows the active theme; `print-color-adjust` keeps status tints in print |
-| HTML                  | WHATWG HTML Living Standard: native `<dialog>`, `<details>`, form validation states          |
+| Color adjustment      | CSS Color Adjust Module 1 — `color-scheme` follows the active theme; `print-color-adjust` keeps status tints in print                                                                                  |
+| HTML                  | WHATWG HTML Living Standard: native `<dialog>`, `<details>`, form validation states                                                                                                                    |
 
 ## Testing
 
